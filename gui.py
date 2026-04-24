@@ -188,11 +188,16 @@ class SudokuGUI:
         for r in range(self.GRID_SIZE):
             for c in range(self.GRID_SIZE):
                 self.cells[(r, c)].delete(0, tk.END)
-                self.cells[(r, c)].config(fg="black", state="normal")
+                self.cells[(r, c)].config(state="normal", fg="black")
                 
                 if board[r][c] != 0:
                     self.cells[(r, c)].insert(0, str(board[r][c]))
-                    self.cells[(r, c)].config(state="readonly", fg="red")
+                    self.cells[(r, c)].config(fg="red")
+                
+                if board[r][c] == 0:
+                    self.cells[(r, c)].config(state="normal")
+                else:
+                    self.cells[(r, c)].config(state="readonly")
         
         self.time_label.config(text="Time: 0.0000 seconds")
     
