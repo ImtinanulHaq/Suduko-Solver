@@ -1,6 +1,6 @@
 # Sudoku Solver: Enterprise-Grade CSP Implementation
 
-A sophisticated AI-driven Sudoku solver leveraging advanced constraint satisfaction problem (CSP) techniques with a professional graphical user interface optimized for accessibility and high-resolution displays.
+A sophisticated AI-driven Sudoku solver leveraging advanced constraint satisfaction problem (CSP) techniques with a professional graphical user interface.
 
 **Author:** Imtinan ul haq (f240705)  
 **Repository:** [GitHub - ImtinanulHaq/Sudoku-Solver](https://github.com/ImtinanulHaq/Suduko-Solver)
@@ -17,13 +17,6 @@ This project implements a production-ready Sudoku solver using classical artific
   - Arc Consistency-3 (AC-3) for constraint propagation and early detection of conflicts
   - Backtracking search with Minimum Remaining Values (MRV) heuristic for systematic exploration
   - Adaptive strategy selection based on puzzle characteristics
-
-- **Optimized User Interface**
-  - Responsive grid layout with proper cell scaling across all screen resolutions
-  - Numbers render cleanly without clipping or cutoff issues
-  - Scrollable control panel ensuring all options remain accessible
-  - Professional design with industry-standard spacing and proportions
-  - Supports multi-resolution displays from 1000x650 minimum upwards
 
 - **Comprehensive Puzzle Library**
   - 12 hand-curated puzzles (4 per difficulty level)
@@ -85,22 +78,19 @@ Execute the main entry point:
 python main.py
 ```
 
-The GUI will launch with an interactive Sudoku board interface optimized for clarity and accessibility.
+The GUI will launch with an interactive Sudoku board interface.
 
 ### User Interface Guide
 
 **Board Interaction:**
-- The main Sudoku grid displays fixed clues in red and user entries or solutions in black
-- Fixed cells are read-only to maintain puzzle integrity
-- Click any empty cell to enter values
+- Select difficulty level (Easy, Medium, Hard) via radio buttons
+- Choose specific puzzle (1-4) from the available set
+- Click **Reset** to reload the current puzzle
 
-**Control Panel (Right Sidebar):**
-- **Reset Button:** Reloads the current puzzle to initial state
-- **Solve Button:** Applies the selected algorithm to find the solution
-- **Hint Button:** Reveals one correct cell in green
-- **Algorithm Selection:** Choose between AC-3 and Backtracking solving strategies
-- **Difficulty Level:** Select from Easy, Medium, or Hard puzzle sets
-- **Puzzle Selector:** Choose from 4 puzzles within each difficulty level
+**Solving Options:**
+- **Solve Button:** Applies the selected algorithm (AC-3 or Backtracking)
+- **Hint Button:** Reveals a single correct cell using constraint satisfaction
+- **Algorithm Selection:** Choose between AC-3 and Backtracking strategies
 
 **Performance Metrics:**
 - Execution time is displayed in seconds with microsecond precision
@@ -124,20 +114,12 @@ The GUI will launch with an interactive Sudoku board interface optimized for cla
 
 ### Module Breakdown
 
-**`gui.py`**
-- Tkinter-based graphical interface with responsive design
-- `ScrollableFrame` class for handling overflow on systems with many options
-- `SudokuGUI` class manages UI state, user interactions, and rendering
-- Proportional sizing ensures grid cells scale correctly on all displays
-- Real-time input validation with user-friendly error messaging
-- Cell sizes adjust based on window dimensions while maintaining 1:1 aspect ratio
-
 **`algorithms.py`**
-- Core CSP solving algorithms with full type hints
+- Core CSP solving algorithms
 - `ac3_algorithm()`: Arc Consistency-3 constraint propagation
 - `backtracking_search()`: Recursive backtracking with heuristics
 - `revise()`: Domain consistency verification between variables
-- No external dependencies beyond Python stdlib
+- Type-hinted for full static analysis compatibility
 
 **`csp.py`**
 - Sudoku Constraint Satisfaction Problem formulation
@@ -151,6 +133,13 @@ The GUI will launch with an interactive Sudoku board interface optimized for cla
 - `SUDOKU_PUZZLES` dictionary structured by difficulty and ID
 - 12 diverse puzzles with varying clue distributions
 - Supports easy extension for custom puzzle sets
+
+**`gui.py`**
+- Tkinter-based graphical interface
+- `SudokuGUI` class manages UI state and user interactions
+- Real-time board manipulation with input validation
+- Algorithm integration with performance timing
+- Comprehensive error handling and user feedback
 
 **`main.py`**
 - Application entry point with exception handling
@@ -190,36 +179,6 @@ Precomputed peer relationships for constraint checking
 
 ---
 
-## User Interface Optimizations
-
-### Responsive Grid Scaling
-
-The Sudoku grid intelligently adapts to different screen resolutions:
-
-- **Base Cell Size:** 50x50 pixels per Sudoku cell
-- **Font Scaling:** Numbers render at 20pt within cells, maintaining perfect visibility
-- **Dynamic Padding:** Inter-cell and inter-box spacing scales proportionally
-- **Aspect Ratio:** Grid maintains perfect square geometry regardless of window size
-- **Minimum Window:** 1000x650 pixels ensures all UI elements remain accessible
-
-### Layout Architecture
-
-**Scrollable Control Panel:**
-- The right-side control panel uses a custom `ScrollableFrame` implementation
-- Enables smooth scrolling when content exceeds window height
-- All Algorithm, Difficulty, and Puzzle options remain fully accessible
-- Mouse wheel support for smooth interaction
-- Professional spacing (pady/padx) between logical sections
-
-**Professional Spacing:**
-- 10px horizontal padding from window edges
-- 10px vertical padding between major sections
-- 6px padding within logical groups
-- 12px separators between Algorithm, Difficulty, and Puzzle sections
-- Consistent button widths (16 characters) for professional appearance
-
----
-
 ## Implementation Highlights
 
 ### Input Validation
@@ -228,15 +187,14 @@ All board inputs are validated for:
 - 9×9 grid dimensions
 - Integer cell values in range [0, 9]
 - Consistent Sudoku constraints across peers
-- Position-aware error messages showing exact cell location
 
 ### Error Handling
 
 - Invalid puzzle selection detection
-- Non-numeric input rejection with user feedback
-- Out-of-range value detection and reporting
+- Non-numeric input rejection
+- Out-of-range value detection
 - Unsolvable board identification
-- Graceful error messaging for all edge cases
+- Graceful error messaging for user feedback
 
 ### Performance Optimization
 
@@ -244,7 +202,6 @@ All board inputs are validated for:
 - Precomputed neighbor relationships
 - Minimal memory overhead during solving
 - No redundant constraint checks
-- Precision timing without performance impact
 
 ---
 
@@ -254,16 +211,13 @@ All board inputs are validated for:
 
 ```
 sudoku_project/
-├── algorithms.py              # Core solving algorithms
-├── csp.py                     # CSP model definition
-├── dataset.py                 # Puzzle database
-├── gui.py                     # Tkinter interface (refactored for responsiveness)
-├── main.py                    # Application entry point
-├── test_solver.py             # Comprehensive test suite
-├── requirements.txt           # Dependencies
-├── .gitignore                 # GitHub configuration
-├── README.md                  # Project documentation
-└── CODE_EXAMPLES.md           # Code quality highlights
+├── algorithms.py      # Core solving algorithms
+├── csp.py            # CSP model definition
+├── dataset.py        # Puzzle database
+├── gui.py            # Tkinter interface
+├── main.py           # Application entry point
+├── requirements.txt  # Dependencies
+└── README.md         # This file
 ```
 
 ### Code Quality Standards
@@ -273,7 +227,6 @@ sudoku_project/
 - **No Comments:** Code clarity through architectural design
 - **Formatting:** Spacious style with logical grouping
 - **Testing:** Compatible with pytest and mypy validation
-- **Responsive:** UI adapts gracefully to display resolutions
 
 ### Deployment to GitHub
 
@@ -281,7 +234,7 @@ To push to the repository:
 
 ```bash
 git add .
-git commit -m "UI Layout Refinement: Responsive design for all display resolutions"
+git commit -m "Production-ready refactor: enterprise-grade architecture"
 git push origin main
 ```
 
@@ -301,13 +254,6 @@ This project is provided as-is for educational and research purposes.
 ---
 
 ## Version History
-
-- **v1.1.0** - UI Layout Refinement
-  - Fixed cell scaling and clipping issues
-  - Implemented responsive ScrollableFrame for control panel
-  - Optimized grid rendering for high-resolution displays
-  - Enhanced professional spacing and aesthetics
-  - All options now fully accessible on any screen size
 
 - **v1.0.0** - Production release with enterprise architecture
   - Complete code refactor with type hints
